@@ -1,0 +1,13 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+data/Conversa do WhatsApp com Lar dos iluminados.txt
+data/LAR DOS ILUMINADOS - Canais de Texto - geral \[728291565469958217\].txt
+.env

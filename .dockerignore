@@ -1,0 +1,14 @@
+.env
+.git
+.gitignore
+.python-version
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+*.txt
+*.md
+data/
