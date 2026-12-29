@@ -1,46 +1,20 @@
 # Discord Bot
 
-A Discord bot with AI chat (JARVIS persona), quote tracking, refund logging, and dice rolling.
+A Python bot for a single Discord server. It keeps quotes and game refunds in JSON files, rolls dice and replies in Portuguese when you mention it. Type `/help` for the commands or try `/roll d20`. The bot accepts any die from 2 to 1,000 sides.
 
-## Requirements
+## Set up your server
 
-- Python 3.12+
-- [uv](https://github.com/astral-sh/uv)
+1. Use Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Run `uv sync --frozen` in the repository root.
+2. Enable **Message Content Intent** for your bot. In [main.py](main.py), set `GUILD_ID` to your server ID. The bot syncs slash commands to that server on startup.
+3. Review the server-specific settings before running. `ID_MARCOLA` selects the member whose mass mentions are counted. The `@everyone` handler also expects a particular custom reaction to exist in the server. Replace its numeric ID in `on_message` with one from your server.
+4. Set `TOKEN` for Discord and `OPEN_AI_KEY` for OpenAI in a local `.env` file. Direct mentions send the message text to OpenAI.
+5. Review the tracked files in `data/` before inviting the bot. The bot reads keyword reactions from `keywords.json` (an object). Quotes, refunds and mention logs each use a JSON array. Keep live server data out of commits.
 
-## Setup
-
-1. Install dependencies:
-```bash
-uv sync
-```
-
-2. Create a `.env` file:
-```
-TOKEN=your_discord_bot_token
-OPEN_AI_KEY=your_openai_api_key
-```
-
-3. Initialize the data files (if they don't exist):
-```bash
-mkdir -p data
-echo "[]" > data/quotes.json
-echo "[]" > data/refunds.json
-echo "[]" > data/marcola_pings.json
-echo "{}" > data/keywords.json
-```
-
-4. Run the bot:
-```bash
-uv run python main.py
-```
+Run `uv run python main.py`. The bot writes changes back to the JSON files as commands arrive.
 
 ## Docker
 
-Build and run:
-```bash
-docker build -t discord-bot .
-docker run -e TOKEN=your_token -e OPEN_AI_KEY=your_key discord-bot
-```
+The [Dockerfile](Dockerfile) copies `data/` into the image, but [.dockerignore](.dockerignore) excludes that directory. The Docker build will fail at the copy step with this checkout. Use the local command above until the image has a way to initialize its data files.
 
 ## Commands
 
@@ -52,10 +26,4 @@ docker run -e TOKEN=your_token -e OPEN_AI_KEY=your_key discord-bot
 | `/list_refunds` | List all refunds |
 | `/add_quote <member> <quote>` | Add a quote |
 | `/list_quotes` | List all quotes |
-| `/roll <dice>` | Roll D&D dice (d4, d6, d8, d10, d12, d20, d100) |
-
-## Features
-
-- Responds to mentions with GPT-4o-mini (JARVIS persona)
-- Reacts to messages based on keywords defined in `keywords.json`
-- Tracks @everyone mentions from specific users
+| `/roll <dado>` | Roll a die, for example `/roll d20` |
